@@ -4,7 +4,7 @@ The site should feel like stepping into a warm, well-lit room. It is a personal 
 
 ## Rules
 
-- One page, one column, about 34rem wide. Text sits left-aligned in a centred column.
+- One page, one column, about 42rem wide. Text sits left-aligned in a centred column.
 - One typeface: ABeeZee, a round, open sans. It only has a regular weight, so nothing is bold, including the name. Body at 18px. The name is the same size; its place at the top sets it apart. No headings bigger than the text.
 - Three colours on a cream wall:
   - Wall `#f8e7c8`, one solid honey cream across the whole page. No gradients or glows. Keep it yellow, not orange: orange tints read pink.

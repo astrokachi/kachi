@@ -41,7 +41,7 @@ body {
 }
 
 .room {
-  max-width: 34rem;
+  max-width: 42rem;
   margin: 0 auto;
   padding: clamp(5rem, 18vh, 10rem) 1.25rem 4rem;
 }
