@@ -1,44 +1,14 @@
-/* astro standards manual.
-   Two inks on white stock, one grid, one family, one curve. */
+/* A warm, lamp-lit room. One column of text, one soft sans, three colours. */
 
 :root {
-  --stock: #f1efe9;
-  --ink: #16171a;
-  --ink-2: #55575d;
-  --grey: #a8aab0;
-  --rule: rgba(22, 23, 26, 0.16);
-  --red: #e8402a;
-
-  --font: 'Host Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
-
-  --display: clamp(2.75rem, 7.2vw, 6rem);
-  --title: clamp(1.75rem, 2.6vw, 2.375rem);
-  --lead: clamp(1.25rem, 1.7vw, 1.625rem);
-  --body: 1.0625rem;
-  --note: 0.8125rem;
-
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --quick: 160ms;
-  --slow: 900ms;
-
-  --margin: clamp(16px, 4vw, 56px);
-  --gutter: clamp(12px, 1.7vw, 24px);
-  --head: 52px;
-  --columns: 12;
-
-  /* Layers */
-  --z-head: 10;
-  --z-skip: 30;
+  --wall: #f7e7cf;       /* warm cream, the room */
+  --light: #fffaf1;      /* where the lamp lands */
+  --ink: #3a281c;        /* espresso */
+  --ink-soft: #7b604c;
+  --amber: #c96f2b;      /* link underline, the lamp */
+  --amber-wash: rgba(240, 160, 80, 0.2);
 
   color-scheme: light;
-  scrollbar-color: var(--ink) var(--stock);
-}
-
-@media (max-width: 760px) {
-  :root {
-    --columns: 4;
-    --head: 48px;
-  }
 }
 
 *,
@@ -48,1061 +18,260 @@
 }
 
 html {
-  scroll-padding-top: calc(var(--head) + 8px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
+  position: relative;
   margin: 0;
-  background: var(--stock);
+  min-height: 100vh;
+  min-height: 100svh;
+  background-color: var(--wall);
+  background-attachment: fixed;
+  overflow-x: clip;
   color: var(--ink);
-  font-family: var(--font);
-  font-size: var(--body);
-  font-weight: 400;
-  line-height: 1.55;
+  font-family: 'ABeeZee', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
-h1,
-h2,
-h3,
-p,
-dl,
-dd,
-ol,
-ul,
-figure {
-  margin: 0;
+  -moz-osx-font-smoothing: grayscale;
+  font-kerning: normal;
 }
 
 ::selection {
-  background: var(--ink);
-  color: var(--stock);
-}
-
-:focus-visible {
-  outline: 2px solid var(--red);
-  outline-offset: 3px;
-}
-
-.tabular {
-  font-variant-numeric: tabular-nums;
-}
-
-a {
-  color: inherit;
-  text-decoration-line: underline;
-  text-decoration-thickness: 1px;
-  text-decoration-color: var(--rule);
-  text-underline-offset: 0.22em;
-  transition:
-    text-decoration-color var(--quick) var(--ease),
-    opacity var(--quick) var(--ease);
-}
-
-/* Feedback lands on the press, instantly, and eases back on release. The
-   browser's grey tap flash gives way to it. */
-a,
-button {
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-}
-
-a:active {
-  opacity: 0.55;
-  transition-duration: 0s;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  a:hover {
-    text-decoration-color: currentColor;
-  }
-}
-
-.out {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.2em;
-}
-
-.out svg {
-  align-self: center;
-  flex: none;
-}
-
-.skip {
-  position: absolute;
-  left: var(--margin);
-  top: -100px;
-  z-index: var(--z-skip);
-  padding: 8px 12px;
-  background: var(--ink);
-  color: var(--stock);
-}
-
-.skip:focus {
-  top: 8px;
-}
-
-/* The sheet: every spread sits on the same columns. */
-
-.sheet {
-  display: grid;
-  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
-  column-gap: var(--gutter);
-  padding-inline: var(--margin);
-}
-
-/* Running head */
-
-.head {
-  position: sticky;
-  top: 0;
-  z-index: var(--z-head);
-  display: grid;
-  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
-  column-gap: var(--gutter);
-  align-items: center;
-  height: var(--head);
-  padding-inline: var(--margin);
-  background: color-mix(in srgb, var(--stock) 82%, transparent);
-  -webkit-backdrop-filter: blur(14px) saturate(1.15);
-  backdrop-filter: blur(14px) saturate(1.15);
-  border-bottom: 1px solid transparent;
-  font-size: var(--note);
-  font-weight: 450;
-  line-height: 1;
-  transition: border-color var(--quick) var(--ease);
-}
-
-/* The head is the same stock, thinned so the page shows through as it passes
-   beneath; its rule appears only once there is something to separate. */
-.head[data-scrolled] {
-  border-bottom-color: var(--rule);
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .head {
-    background: var(--stock);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
-
-.head-mark {
-  grid-column: 1 / span 2;
-  display: block;
-  width: 64px;
-  text-decoration: none;
-}
-
-.head-mark .orbit path {
-  stroke-width: 7;
-}
-
-.head-mark .orbit .knockout {
-  stroke-width: 18;
-}
-
-.head-stamp {
-  grid-column: 3 / span 3;
-  overflow: hidden;
-  padding-block: 4px;
-}
-
-.stamp {
-  display: inline-block;
-  font-weight: 600;
-}
-
-.stamp-number {
-  font-variant-numeric: tabular-nums;
-  margin-right: 0.5em;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .stamp {
-    animation: stamp 420ms var(--ease) both;
-  }
-}
-
-@keyframes stamp {
-  from {
-    opacity: 0;
-    transform: translateY(6px) scale(1.06);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.head-index {
-  grid-column: 8 / -1;
-  justify-self: end;
-  display: flex;
-  gap: 20px;
-}
-
-.head-index a {
-  text-decoration: none;
-  color: var(--ink-2);
-  padding-block: 12px;
-}
-
-.head-index a[aria-current='true'] {
+  background: var(--amber-wash);
   color: var(--ink);
-  font-weight: 600;
 }
 
-.index-number {
-  font-variant-numeric: tabular-nums;
-  margin-right: 0.4em;
+.room {
+  position: relative;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 19rem 1.25rem 4rem;
 }
 
-@media (max-width: 1100px) {
-  .head-index {
-    display: none;
-  }
+/* Only fade the wall once the page has loaded, so it never flashes in. */
+.settled body {
+  transition: background-color 600ms ease;
 }
 
-@media (max-width: 760px) {
-  .head-mark {
-    grid-column: 1;
-    width: 54px;
-  }
-  .head-stamp {
-    grid-column: 2 / -1;
-  }
+/* The light off: an evening room, still warm, just dimmer. */
+:root[data-light='off'] {
+  --wall: #e4dccb;
 }
 
-/* The logotype */
+/* Light falling from the bulb onto the wall. Bright under the bulb, then a
+   warm wash that reaches every corner of the page, however long it gets. */
+.glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle farthest-corner at 50% 124px,
+    rgba(255, 250, 230, 0.95) 0,
+    rgba(255, 236, 180, 0.7) 8rem,
+    rgba(255, 228, 160, 0.45) 22rem,
+    rgba(252, 220, 146, 0.3) 45rem,
+    rgba(248, 214, 138, 0.24) 100%
+  );
+  transition: opacity 500ms ease;
+}
 
-.logotype {
+:root[data-light='off'] .glow {
+  opacity: 0;
+}
+
+/* The bulb hangs from the top of the page, centred over the text. */
+.lamp {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 2;
+  width: 240px;
+  margin-left: -120px;
+  pointer-events: none;
+}
+
+.lamp svg {
   display: block;
-  width: 100%;
-  height: auto;
   overflow: visible;
 }
 
-.logotype .letters circle,
-.logotype .letters path {
+.lamp-canopy,
+.lamp-socket {
+  fill: #6b4a30;
+}
+
+.lamp-thread {
+  stroke: #4e3420;
+  stroke-width: 1;
+}
+
+.lamp-wire {
+  stroke: #4e3420;
+  stroke-width: 1.5;
+}
+
+.lamp-glass {
+  fill: url(#glass-on);
+  stroke: rgba(196, 128, 52, 0.45);
+  stroke-width: 0.75;
+  transition: fill 300ms ease;
+}
+
+.lamp-filament {
   fill: none;
-  stroke: var(--ink);
-  stroke-width: 18;
+  stroke: #fff4d6;
+  stroke-width: 1.1;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.logotype .orbit path {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 3;
+.lamp-halo {
+  fill: rgba(255, 196, 110, 0.5);
+  filter: blur(14px);
+  transition: opacity 400ms ease;
 }
 
-.logotype .orbit .knockout {
-  stroke: var(--stock);
-  stroke-width: 12;
+:root[data-light='off'] .lamp-glass {
+  fill: url(#glass-off);
+  stroke: rgba(120, 90, 60, 0.35);
 }
 
-.satellite {
-  fill: var(--red);
-  mix-blend-mode: multiply;
+:root[data-light='off'] .lamp-filament {
+  stroke: #8a6a4e;
 }
 
-.construct line,
-.construct circle,
-.construct path {
-  fill: none;
-  stroke: var(--grey);
-  stroke-width: 0.6;
-}
-
-.construct .dashed {
-  stroke-dasharray: 3 4;
-}
-
-.construct text {
-  fill: var(--ink-2);
-  font-family: var(--font);
-  font-size: 7px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-}
-
-.construct .callout text {
-  fill: var(--ink);
-}
-
-.construct text {
-  paint-order: stroke;
-  stroke: var(--stock);
-  stroke-width: 3px;
-  stroke-linejoin: round;
-}
-
-/* Labels keep roughly note size as the logotype scales down. */
-@media (max-width: 1100px) {
-  .construct text {
-    font-size: 10px;
-  }
-}
-
-@media (max-width: 600px) {
-  .construct text {
-    font-size: 16px;
-  }
-  /* On a phone the ring crosses these labels, and 100 would leave the margin. */
-  .guide--centre text,
-  .guide--x-height text,
-  .callout--height {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .logotype--construction .construct line,
-  .logotype--construction .callout path,
-  .logotype--construction .callout line {
-    stroke-dasharray: 1;
-    animation: draw 900ms var(--ease) both;
-    animation-delay: calc(var(--i) * 70ms);
-  }
-
-  .logotype--construction .construct .dashed,
-  .logotype--construction .construct g > path:not([pathLength]),
-  .logotype--construction .construct text {
-    animation: appear 700ms var(--ease) both;
-    animation-delay: calc(300ms + var(--i) * 60ms);
-  }
-
-  .logotype--construction .letters circle,
-  .logotype--construction .letters path {
-    stroke-dasharray: 1;
-    animation: draw 1200ms var(--ease) both;
-    animation-delay: calc(800ms + var(--i) * 140ms);
-  }
-
-  .logotype--construction .orbit path:not(.knockout) {
-    stroke-dasharray: 1;
-    animation: draw 1000ms var(--ease) both;
-    animation-delay: 1500ms;
-  }
-
-  .logotype--construction .orbit .knockout,
-  .logotype--construction .satellite {
-    animation: appear 600ms var(--ease) both;
-    animation-delay: 1700ms;
-  }
-}
-
-@keyframes draw {
-  from {
-    stroke-dashoffset: 1;
-    opacity: 0;
-  }
-  2% {
-    opacity: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-/* Cover */
-
-.cover {
-  min-height: calc(100svh - var(--head));
-  grid-template-rows: 1fr auto;
-  row-gap: 48px;
-  padding-top: clamp(32px, 7vh, 88px);
-  padding-bottom: 40px;
-}
-
-.cover-mark {
-  grid-column: 1 / -1;
-  align-self: center;
-}
-
-.colophon-block {
-  grid-column: 1 / span 4;
-  align-self: end;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.colophon-block h1 {
-  font-size: var(--lead);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-}
-
-.colophon-block p {
-  color: var(--ink-2);
-}
-
-.cover-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  margin-top: 12px;
-}
-
-.colophon-block .cover-actions a {
-  color: var(--ink);
-}
-
-.write {
-  font-weight: 600;
-  text-decoration-thickness: 2px;
-  text-decoration-color: var(--ink);
-}
-
-.cover-note {
-  grid-column: 9 / -1;
-  align-self: end;
-  max-width: 34ch;
-  color: var(--ink-2);
-}
-
-@media (max-width: 760px) {
-  .cover {
-    grid-template-rows: 1fr auto auto auto;
-    row-gap: 28px;
-  }
-  .colophon-block,
-  .cover-note {
-    grid-column: 1 / -1;
-  }
-}
-
-.cover-contents {
-  display: none;
-}
-
-@media (max-width: 760px) {
-  .cover-contents {
-    grid-column: 1 / -1;
-    display: grid;
-    border-top: 1px solid var(--rule);
-  }
-  .cover-contents a {
-    display: flex;
-    gap: 12px;
-    padding-block: 12px;
-    border-bottom: 1px solid var(--rule);
-    font-weight: 500;
-    text-decoration: none;
-  }
-  .cover-contents .tabular {
-    width: 1.25rem;
-    color: var(--ink-2);
-  }
-}
-
-/* Chapters */
-
-.chapter {
-  padding-top: clamp(96px, 14vh, 168px);
-}
-
-.chapter-head {
-  position: relative;
-  align-items: baseline;
-  padding-top: 20px;
-  margin-bottom: clamp(48px, 7vh, 88px);
-}
-
-.chapter-head::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: var(--margin);
-  right: var(--margin);
-  border-top: 2px solid var(--ink);
-}
-
-.chapter-number {
-  grid-column: 1 / span 2;
-  font-size: var(--title);
-  font-weight: 600;
-  line-height: 1;
-}
-
-.chapter-head h2 {
-  grid-column: 3 / -1;
-  font-size: var(--display);
-  font-weight: 600;
-  line-height: 0.92;
-  letter-spacing: -0.035em;
-}
-
-.lead {
-  font-size: var(--lead);
-  font-weight: 450;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-  text-wrap: pretty;
-}
-
-.body {
-  font-size: var(--body);
-  text-wrap: pretty;
-}
-
-@media (max-width: 760px) {
-  .chapter-head {
-    display: flex;
-    gap: 12px;
-  }
-  .chapter-number {
-    flex: none;
-  }
-  .chapter-head h2 {
-    font-size: clamp(2.25rem, 10.5vw, 2.75rem);
-  }
-}
-
-/* Foreword */
-
-.foreword {
-  row-gap: 24px;
-}
-
-.foreword .lead {
-  grid-column: 3 / span 7;
-}
-
-.foreword .body {
-  grid-column: 3 / span 5;
-  max-width: 60ch;
-}
-
-.spec {
-  display: grid;
-  gap: 10px;
-}
-
-.spec div {
-  display: grid;
-  grid-template-columns: 7.5rem 1fr;
-  gap: var(--gutter);
-}
-
-.spec dt {
-  font-size: var(--note);
-  font-weight: 500;
-  line-height: 1.9;
-  color: var(--ink-2);
-}
-
-.spec--wide {
-  grid-column: 3 / span 7;
-  margin-top: 32px;
-  padding-top: 16px;
-  border-top: 1px solid var(--rule);
-}
-
-@media (max-width: 760px) {
-  .foreword .lead,
-  .foreword .body,
-  .spec--wide {
-    grid-column: 1 / -1;
-  }
-  .spec div {
-    grid-template-columns: 6rem 1fr;
-  }
-}
-
-/* Projects: an index of plates, with one plate mounted beside it. */
-
-.works {
-  align-items: start;
-  row-gap: 40px;
-}
-
-.works-index {
-  grid-column: 1 / span 4;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--rule);
-}
-
-.work {
-  border-bottom: 1px solid var(--rule);
-}
-
-.work-title {
-  margin: 0;
-  font: inherit;
-}
-
-.work-head {
-  display: grid;
-  grid-template-columns: 2.75rem 1fr;
-  row-gap: 4px;
-  width: 100%;
-  padding: 18px 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  color: var(--ink-2);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition:
-    color var(--quick) var(--ease),
-    opacity var(--quick) var(--ease);
-}
-
-span.work-head {
-  cursor: auto;
-}
-
-.work-number {
-  grid-row: 1;
-  align-self: baseline;
-  font-size: var(--note);
-  font-weight: 600;
-}
-
-.work-name {
-  grid-column: 2;
-  align-self: baseline;
-  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-}
-
-.work-line {
-  grid-column: 2;
-  font-size: var(--note);
-  line-height: 1.5;
-}
-
-.work[data-open] .work-head {
-  color: var(--ink);
-}
-
-/* Open, the summary says it in full, so the one-line note steps aside. */
-.work[data-open] .work-line {
-  display: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  button.work-head:hover {
-    color: var(--ink);
-  }
-}
-
-button.work-head:active {
-  opacity: 0.6;
-  transition-duration: 0s;
-}
-
-/* An entry opens to the height of its content and closes the same way. */
-.work-details {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 520ms var(--ease);
-}
-
-.work[data-open] .work-details {
-  grid-template-rows: 1fr;
-}
-
-.work-details > div {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  min-height: 0;
-  overflow: hidden;
-  padding-left: 2.75rem;
-}
-
-.work-details > div > :last-child {
-  margin-bottom: 24px;
-}
-
-.work-details .spec {
-  padding-top: 14px;
-  border-top: 1px solid var(--rule);
-}
-
-.work-details .spec div {
-  grid-template-columns: 4.5rem 1fr;
-}
-
-/* The mount: a board one shade down from the stock, with crop marks at its
-   corners. Every plate sits in the same cell, so switching never moves the
-   page; the chosen one crossfades up as it settles. */
-.viewer {
-  grid-column: 7 / -1;
-  position: sticky;
-  top: calc(var(--head) + 32px);
-}
-
-.mount {
-  position: relative;
-  display: grid;
-  padding: clamp(16px, 4.5%, 40px);
-  background: color-mix(in srgb, var(--ink) 3.5%, var(--stock));
-}
-
-/* Crop marks just outside the plate's corners. */
-.mount::before {
-  --m: linear-gradient(var(--grey), var(--grey));
-  content: '';
-  position: absolute;
-  inset: -14px;
-  pointer-events: none;
-  background:
-    var(--m) left 0 top 14px / 9px 1px no-repeat,
-    var(--m) left 14px top 0 / 1px 9px no-repeat,
-    var(--m) right 0 top 14px / 9px 1px no-repeat,
-    var(--m) right 14px top 0 / 1px 9px no-repeat,
-    var(--m) left 0 bottom 14px / 9px 1px no-repeat,
-    var(--m) left 14px bottom 0 / 1px 9px no-repeat,
-    var(--m) right 0 bottom 14px / 9px 1px no-repeat,
-    var(--m) right 14px bottom 0 / 1px 9px no-repeat;
-}
-
-.mount::before {
-  transition: inset 360ms var(--ease);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .mount:has([data-active] .plate-link:hover)::before {
-    inset: -9px;
-  }
-}
-
-.viewer-plate {
-  grid-area: 1 / 1;
+:root[data-light='off'] .lamp-halo {
   opacity: 0;
-  transform: scale(0.985);
-  pointer-events: none;
-  transition:
-    opacity 360ms var(--ease),
-    transform 620ms var(--ease);
 }
 
-.viewer-plate[data-active] {
-  opacity: 1;
-  transform: none;
+.lamp-cord {
+  fill: none;
+  stroke: #8a6446;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.lamp-pull {
   pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
 }
 
-.viewer figcaption {
-  display: flex;
-  gap: 16px;
-  margin-top: 20px;
-  font-size: var(--note);
-  line-height: 1.5;
-  color: var(--ink-2);
+.lamp-pull.is-pulling {
+  cursor: grabbing;
 }
 
-.figure-number {
-  font-weight: 600;
-  color: var(--ink);
+.lamp-pull-hit {
+  fill: transparent;
 }
 
-.plate-link {
-  display: block;
-  text-decoration: none;
+.lamp-pull:focus-visible .lamp-pull-hit {
+  stroke: var(--amber);
+  stroke-width: 2;
 }
 
-.plate-link:active {
-  opacity: 0.85;
+.lamp-pull-cap {
+  fill: #6b4a30;
 }
 
-/* Work without a screenshot yet is set as a title card, not an empty frame. */
-.title-plate {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 10px;
-  aspect-ratio: 16 / 10;
-  padding: 7%;
-  border: 1px solid var(--ink);
-  background: var(--stock);
+.lamp-pull-bead {
+  fill: #b47a45;
+  stroke: #7d5129;
+  stroke-width: 1;
 }
 
-.title-plate-name {
-  font-size: clamp(1.75rem, 4.2vw, 3.75rem);
-  font-weight: 600;
-  line-height: 0.95;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
+h1 {
+  margin: 0 0 2.25rem;
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.3;
 }
 
-.title-plate-note {
-  font-size: var(--note);
-  line-height: 1.5;
-  color: var(--ink-2);
-}
-
-.heading-number {
-  margin-right: 0.3em;
-  color: var(--ink-2);
-}
-
-.application-summary {
+p {
+  margin: 0 0 1.4em;
   text-wrap: pretty;
+  hanging-punctuation: first;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  font-weight: 600;
+/* ABeeZee has no bold, so links are thickened with a thin outline in their
+   own colour. It reads cleaner than the browser's faked bold. */
+a {
+  color: inherit;
+  text-decoration: none;
+  -webkit-text-stroke: 0.03em currentColor;
+  border-radius: 3px;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
 }
 
-.shot {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  border: 1px solid var(--ink);
+a:hover {
+  background-color: var(--amber-wash);
+  color: #8a4415;
 }
 
-@media (max-width: 1100px) {
-  .works-index {
-    grid-column: 1 / span 5;
-  }
-  .viewer {
-    grid-column: 7 / -1;
-  }
+a:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
 }
 
-@media (max-width: 760px) {
-  .works-index {
-    grid-column: 1 / -1;
-  }
-  .work-details > div {
-    padding-left: 0;
-  }
-  .work-details .mount {
-    margin-block: 12px 8px;
-  }
+footer {
+  margin-top: 3.25rem;
+  font-size: 1rem;
+  color: var(--ink-soft);
 }
 
-/* Colophon */
-
-.colophon {
-  padding-bottom: 64px;
+footer p {
+  margin-bottom: 0.6rem;
 }
 
-.colophon-body {
-  row-gap: 20px;
-}
-
-.colophon-body > * {
-  grid-column: 3 / -1;
-}
-
-.colophon-ask {
-  font-size: var(--lead);
-  line-height: 1.3;
-  color: var(--ink-2);
-}
-
-.email {
-  justify-self: start;
-  font-size: clamp(2rem, 6.2vw, 5.75rem);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.035em;
-  overflow-wrap: anywhere;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 0.12em;
-  text-decoration-color: var(--red);
-}
-
-.link-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 28px;
-  margin-top: 12px;
-  padding: 0;
-  list-style: none;
-  font-weight: 500;
-}
-
-.link-list a {
-  display: inline-flex;
-  padding-block: 6px;
-}
-
-.colophon-body > .colophon-note {
-  grid-column: 3 / span 6;
-  font-size: var(--note);
-  color: var(--ink-2);
-  max-width: 60ch;
-}
-
-.colophon-body > .colophon-note:first-of-type {
-  margin-top: 48px;
-}
-
-@media (max-width: 760px) {
-  .colophon-body > *,
-  .colophon-body > .colophon-note {
-    grid-column: 1 / -1;
-  }
-}
-
-/* The business card: the mark applied to stationery, shown as a printed plate. */
-
-.colophon-body > .card-plate {
-  grid-column: 3 / span 8;
-  margin-top: 56px;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gutter);
-}
-
-.card {
-  position: relative;
-  aspect-ratio: 85 / 55;
-  container-type: inline-size;
-  padding: 7%;
-  background: var(--stock);
-  box-shadow: inset 0 0 0 1px var(--rule);
-}
-
-/* Crop marks just outside the trim, as on the application plates. */
-.card::before {
-  --m: linear-gradient(var(--grey), var(--grey));
-  content: '';
-  position: absolute;
-  inset: -14px;
-  pointer-events: none;
-  background:
-    var(--m) left 0 top 14px / 9px 1px no-repeat,
-    var(--m) left 14px top 0 / 1px 9px no-repeat,
-    var(--m) right 0 top 14px / 9px 1px no-repeat,
-    var(--m) right 14px top 0 / 1px 9px no-repeat,
-    var(--m) left 0 bottom 14px / 9px 1px no-repeat,
-    var(--m) left 14px bottom 0 / 1px 9px no-repeat,
-    var(--m) right 0 bottom 14px / 9px 1px no-repeat,
-    var(--m) right 14px bottom 0 / 1px 9px no-repeat;
-}
-
-.card--front {
-  display: grid;
-  place-items: center;
-}
-
-.card--front .logotype {
-  width: 62%;
-}
-
-.card--back {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.3;
-}
-
-.card-name {
-  font-size: clamp(1rem, 6.4cqi, 1.75rem);
-  font-weight: 600;
-  letter-spacing: -0.015em;
-}
-
-.card-role {
-  margin-top: 1cqi;
-  font-size: clamp(0.75rem, 3.8cqi, 1rem);
-  color: var(--ink-2);
-}
-
-.card-lines {
-  margin: auto 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: clamp(0.75rem, 3.8cqi, 1rem);
-  font-weight: 500;
-  overflow-wrap: anywhere;
-}
-
-.card-plate figcaption {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 24px;
-  margin-top: 24px;
-  font-size: var(--note);
-  color: var(--ink-2);
-}
-
-.save {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 600;
+footer a {
   color: var(--ink);
-  text-decoration-color: var(--ink);
 }
 
-@media (max-width: 1100px) {
-  .colophon-body > .card-plate {
-    grid-column: 3 / -1;
-  }
+footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-@media (max-width: 760px) {
-  .colophon-body > .card-plate {
-    grid-column: 1 / -1;
-  }
-  .cards {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-  }
-  .card {
-    max-width: 340px;
-  }
-}
-
-/* Reveal: each spread rises into place once as it reaches the reader, and
-   each screenshot is uncovered top to bottom, like a plate pulled from the
-   press. Only with script running and motion allowed. */
+/* The lights come up when you walk in. */
 @media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal] {
+  .room > * {
+    animation: settle 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .room > :nth-child(2) { animation-delay: 70ms; }
+  .room > :nth-child(3) { animation-delay: 140ms; }
+  .room > :nth-child(4) { animation-delay: 210ms; }
+  .room > :nth-child(5) { animation-delay: 280ms; }
+  .room > :nth-child(6) { animation-delay: 350ms; }
+
+}
+
+@keyframes settle {
+  from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(6px);
   }
+}
 
-  .js [data-reveal].is-revealed {
-    opacity: 1;
-    transform: none;
-    transition:
-      opacity 700ms var(--ease),
-      transform 900ms var(--ease);
+
+@media (max-width: 30rem) {
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.68;
   }
-
-  .js [data-reveal] .shot {
-    clip-path: inset(0 0 100% 0);
+  h1 {
+    margin-bottom: 1.75rem;
   }
-
-  .js [data-reveal].is-revealed .shot {
-    clip-path: inset(0);
-    transition: clip-path 1100ms var(--ease) 140ms;
+  .room {
+    padding-top: 15.5rem;
   }
 }

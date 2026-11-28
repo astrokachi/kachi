@@ -1,9 +1,7 @@
-# astro
+# Kachi Ozoemena
 
-My portfolio. It's designed like a graphics standards manual. It says who I am and what I build, documents its own grid, type and colour, and shows selected work: Vox, MonetAI, Model Chess Arena and Resq.
+My corner of the internet. One page that says who I am, what I'm building, and how to say hello.
 
-Press **G** on the site to see the grid behind every page.
-
-Built with React and Vite.
+All the words live in `src/content.js`. Built with React and Vite.
 
 [astrokachi@gmail.com](mailto:astrokachi@gmail.com) · [LinkedIn](https://www.linkedin.com/in/ozoemenaekachi)
