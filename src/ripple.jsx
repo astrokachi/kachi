@@ -5,7 +5,7 @@ import { useLayoutEffect } from 'react';
 // middle line and moving outward, alternating below and above, so no two lines
 // share a start time. It runs once on load.
 
-const STEP = 8; // ms between one line and the next
+const STEP = 4; // ms between one line and the next
 
 // Renders a string as one span per word, keeping the spaces between them, so
 // the hook below can find which line each word landed on.

@@ -11,5 +11,5 @@ The site should feel like stepping into a warm, well-lit room. It is a personal 
   - Ink `#3a281c`, with `#7b604c` for quieter footer text.
   - Amber `#9c4a14` for link hover and focus rings. Links are bold (a thin text outline, since ABeeZee has no bold weight) and never underlined. Hover only changes their colour to amber: no background, box or underline.
 - Links sit inside sentences, the way you'd mention something in conversation. No buttons, cards or icons.
-- Motion: on load, the lines ripple in from the middle line outward, alternating below and above, 8ms apart, so no two lines start together. Each word fades up 2px from a 1px blur over 280ms. Keep it subtle: the whole ripple is done in under 0.4s. Code: `src/ripple.jsx`. Off under `prefers-reduced-motion`.
+- Motion: on load, the lines ripple in from the middle line outward, alternating below and above, 4ms apart, so no two lines start together. Each word fades up 2px from a 1px blur over 180ms. Keep it subtle: the whole ripple is done in about a quarter of a second. Code: `src/ripple.jsx`. Off under `prefers-reduced-motion`.
 - Light only. The room is meant to be bright.
