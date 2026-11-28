@@ -1,5 +1,4 @@
 import { about, links, person } from './content';
-import Lamp from './Lamp';
 
 function Piece({ piece }) {
   if (typeof piece === 'string') return piece;
@@ -13,8 +12,6 @@ function Piece({ piece }) {
 export default function App() {
   return (
     <>
-      <div className="glow" aria-hidden="true" />
-      <Lamp />
       <main className="room">
         <h1>{person.name}</h1>
 

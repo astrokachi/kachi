@@ -1,11 +1,10 @@
-/* A warm, lamp-lit room. One column of text, one soft sans, three colours. */
+/* A warm, well-lit room. One solid wall colour, one column, one soft sans. */
 
 :root {
-  --wall: #f7e7cf;       /* warm cream, the room */
-  --light: #fffaf1;      /* where the lamp lands */
+  --wall: #f8e7c8;       /* warm honey cream, the whole page */
   --ink: #3a281c;        /* espresso */
   --ink-soft: #7b604c;
-  --amber: #c96f2b;      /* link underline, the lamp */
+  --amber: #9c4a14;      /* link hover, focus rings */
   --amber-wash: rgba(240, 160, 80, 0.2);
 
   color-scheme: light;
@@ -23,13 +22,10 @@ html {
 }
 
 body {
-  position: relative;
   margin: 0;
   min-height: 100vh;
   min-height: 100svh;
   background-color: var(--wall);
-  background-attachment: fixed;
-  overflow-x: clip;
   color: var(--ink);
   font-family: 'ABeeZee', system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-size: 1.125rem;
@@ -45,143 +41,9 @@ body {
 }
 
 .room {
-  position: relative;
   max-width: 34rem;
   margin: 0 auto;
-  padding: 19rem 1.25rem 4rem;
-}
-
-/* Only fade the wall once the page has loaded, so it never flashes in. */
-.settled body {
-  transition: background-color 600ms ease;
-}
-
-/* The light off: an evening room, still warm, just dimmer. */
-:root[data-light='off'] {
-  --wall: #e4dccb;
-}
-
-/* Light falling from the bulb onto the wall. Bright under the bulb, then a
-   warm wash that reaches every corner of the page, however long it gets. */
-.glow {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    circle farthest-corner at 50% 124px,
-    rgba(255, 250, 230, 0.95) 0,
-    rgba(255, 236, 180, 0.7) 8rem,
-    rgba(255, 228, 160, 0.45) 22rem,
-    rgba(252, 220, 146, 0.3) 45rem,
-    rgba(248, 214, 138, 0.24) 100%
-  );
-  transition: opacity 500ms ease;
-}
-
-:root[data-light='off'] .glow {
-  opacity: 0;
-}
-
-/* The bulb hangs from the top of the page, centred over the text. */
-.lamp {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  z-index: 2;
-  width: 240px;
-  margin-left: -120px;
-  pointer-events: none;
-}
-
-.lamp svg {
-  display: block;
-  overflow: visible;
-}
-
-.lamp-canopy,
-.lamp-socket {
-  fill: #6b4a30;
-}
-
-.lamp-thread {
-  stroke: #4e3420;
-  stroke-width: 1;
-}
-
-.lamp-wire {
-  stroke: #4e3420;
-  stroke-width: 1.5;
-}
-
-.lamp-glass {
-  fill: url(#glass-on);
-  stroke: rgba(196, 128, 52, 0.45);
-  stroke-width: 0.75;
-  transition: fill 300ms ease;
-}
-
-.lamp-filament {
-  fill: none;
-  stroke: #fff4d6;
-  stroke-width: 1.1;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.lamp-halo {
-  fill: rgba(255, 196, 110, 0.5);
-  filter: blur(14px);
-  transition: opacity 400ms ease;
-}
-
-:root[data-light='off'] .lamp-glass {
-  fill: url(#glass-off);
-  stroke: rgba(120, 90, 60, 0.35);
-}
-
-:root[data-light='off'] .lamp-filament {
-  stroke: #8a6a4e;
-}
-
-:root[data-light='off'] .lamp-halo {
-  opacity: 0;
-}
-
-.lamp-cord {
-  fill: none;
-  stroke: #8a6446;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-}
-
-.lamp-pull {
-  pointer-events: auto;
-  cursor: grab;
-  touch-action: none;
-  outline: none;
-}
-
-.lamp-pull.is-pulling {
-  cursor: grabbing;
-}
-
-.lamp-pull-hit {
-  fill: transparent;
-}
-
-.lamp-pull:focus-visible .lamp-pull-hit {
-  stroke: var(--amber);
-  stroke-width: 2;
-}
-
-.lamp-pull-cap {
-  fill: #6b4a30;
-}
-
-.lamp-pull-bead {
-  fill: #b47a45;
-  stroke: #7d5129;
-  stroke-width: 1;
+  padding: clamp(5rem, 18vh, 10rem) 1.25rem 4rem;
 }
 
 h1 {
@@ -203,15 +65,11 @@ a {
   color: inherit;
   text-decoration: none;
   -webkit-text-stroke: 0.03em currentColor;
-  border-radius: 3px;
-  transition:
-    background-color 160ms ease,
-    color 160ms ease;
+  transition: color 160ms ease;
 }
 
 a:hover {
-  background-color: var(--amber-wash);
-  color: #8a4415;
+  color: var(--amber);
 }
 
 a:focus-visible {
@@ -270,8 +128,5 @@ footer ul {
   }
   h1 {
     margin-bottom: 1.75rem;
-  }
-  .room {
-    padding-top: 15.5rem;
   }
 }
