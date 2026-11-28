@@ -109,7 +109,7 @@ footer ul {
 
   .word.ripple {
     display: inline-block;
-    animation: ripple 280ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: ripple 180ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 }
 
